@@ -1,0 +1,17 @@
+// ============================================
+// CARD EXAMPLE - Import các file cần thiết
+// ============================================
+
+// Import variables và mixins
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+// Import các component
+@import '../scss/_layout';
+@import '../scss/_card';
+
+// Có thể thêm custom styles nếu cần
+.content-section {
+  padding: $spacing-xl 0;
+}
+

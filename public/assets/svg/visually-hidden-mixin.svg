@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <style>
+      .bg { fill: #0b1220; }
+      .panel { fill: #111a2e; stroke: #2b3a63; stroke-width: 2; rx: 16; }
+      .card { fill: #0f172a; stroke: #334155; stroke-width: 2; rx: 14; }
+      .muted { fill: #94a3b8; font: 16px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+      .title { fill: #e2e8f0; font: 22px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial; font-weight: 700; }
+      .label { fill: #e2e8f0; font: 16px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial; font-weight: 600; }
+      .code { fill: #cbd5e1; font: 15px/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+      .ok { fill: #22c55e; }
+      .warn { fill: #fbbf24; }
+      .danger { fill: #fb7185; }
+      .stroke-ok { stroke: #22c55e; }
+      .stroke-warn { stroke: #fbbf24; }
+      .stroke-muted { stroke: #64748b; }
+      .dash { stroke-dasharray: 8 8; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1200" height="700"/>
+
+  <!-- Title -->
+  <text class="title" x="40" y="60">Minh hoạ @mixin visually-hidden (ẩn trên UI, vẫn đọc bởi Screen Reader)</text>
+  <text class="muted" x="40" y="92">Ý nghĩa: phần tử vẫn có trong DOM để hỗ trợ accessibility (a11y), nhưng không hiển thị trên màn hình.</text>
+
+  <!-- LEFT: Screen/UI -->
+  <rect class="panel" x="40" y="130" width="520" height="520" rx="18"/>
+  <text class="label" x="70" y="170">1) Màn hình (UI)</text>
+  <text class="muted" x="70" y="198">Bạn nhìn thấy:</text>
+
+  <!-- Fake page -->
+  <rect class="card" x="70" y="220" width="460" height="380" rx="14"/>
+  <rect x="95" y="248" width="240" height="18" rx="9" fill="#1f2a44"/>
+  <rect x="95" y="280" width="360" height="14" rx="7" fill="#1a243c"/>
+  <rect x="95" y="304" width="320" height="14" rx="7" fill="#1a243c"/>
+
+  <!-- Visible button -->
+  <rect x="95" y="350" width="190" height="44" rx="12" fill="#2563eb"/>
+  <text class="label" x="118" y="378" fill="#ffffff">Đăng nhập</text>
+
+  <!-- Hidden label is NOT visible -->
+  <rect x="320" y="350" width="200" height="44" rx="12" fill="none" stroke="#64748b" stroke-width="2" class="dash"/>
+  <text class="muted" x="336" y="378">Label (ẩn)</text>
+  <text class="muted" x="95" y="430">Trên UI: phần tử “visually-hidden” không chiếm chỗ,</text>
+  <text class="muted" x="95" y="454">không nhìn thấy (gần như biến mất).</text>
+
+  <!-- RIGHT TOP: DOM Tree -->
+  <rect class="panel" x="640" y="130" width="520" height="250" rx="18"/>
+  <text class="label" x="670" y="170">2) DOM (vẫn tồn tại)</text>
+  <text class="muted" x="670" y="198">Trong HTML, phần tử vẫn có mặt:</text>
+
+  <rect class="card" x="670" y="220" width="460" height="135" rx="14"/>
+  <text class="code" x="695" y="252">&lt;button class="btn"&gt;Đăng nhập&lt;/button&gt;</text>
+  <text class="code" x="695" y="280">&lt;span class="visually-hidden"&gt;</text>
+  <text class="code" x="725" y="304">Mô tả cho screen reader</text>
+  <text class="code" x="695" y="328">&lt;/span&gt;</text>
+
+  <!-- RIGHT BOTTOM: Screen reader -->
+  <rect class="panel" x="640" y="400" width="520" height="250" rx="18"/>
+  <text class="label" x="670" y="440">3) Screen Reader (vẫn đọc được)</text>
+  <text class="muted" x="670" y="468">Máy đọc màn hình vẫn “thấy” và đọc nội dung:</text>
+
+  <rect class="card" x="670" y="490" width="460" height="135" rx="14"/>
+  <circle class="ok" cx="700" cy="526" r="8"/>
+  <text class="muted" x="720" y="532">Focus vào nút: “Đăng nhập”</text>
+  <circle class="ok" cx="700" cy="564" r="8"/>
+  <text class="muted" x="720" y="570">Đọc thêm: “Mô tả cho screen reader”</text>
+  <circle class="ok" cx="700" cy="602" r="8"/>
+  <text class="muted" x="720" y="608">=> Tăng khả năng truy cập (a11y)</text>
+
+  <!-- Center arrows -->
+  <line x1="560" y1="320" x2="640" y2="275" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="560" y1="460" x2="640" y2="520" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Mixin code callout -->
+  <rect class="card" x="40" y="610" width="520" height="40" rx="12"/>
+  <text class="code" x="60" y="636">.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); ... }</text>
+</svg>
+
+

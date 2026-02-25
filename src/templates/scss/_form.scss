@@ -1,0 +1,98 @@
+// ============================================
+// FORM COMPONENT - Responsive (Extended)
+// ============================================
+
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+// ============================================
+// FORM FIELD
+// ============================================
+.form-field {
+  margin-bottom: $spacing-lg;
+
+  &__label {
+    display: block;
+    margin-bottom: $spacing-sm;
+    font-weight: 500;
+    color: var(--text-color);
+    @include font-responsive(0.875rem, 1rem);
+  }
+
+  &__required {
+    color: var(--danger-color);
+    margin-left: 2px;
+  }
+}
+
+// ============================================
+// RADIO GROUP
+// ============================================
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+
+  @include respond-to(md) {
+    flex-direction: row;
+    gap: $spacing-md;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    cursor: pointer;
+  }
+
+  &__label {
+    font-size: var(--font-size-base);
+    color: var(--text-color);
+    cursor: pointer;
+  }
+}
+
+// ============================================
+// CHECKBOX GROUP
+// ============================================
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  cursor: pointer;
+
+  input[type="checkbox"] {
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  &__label {
+    font-size: var(--font-size-base);
+    color: var(--text-color);
+    line-height: 1.5;
+  }
+}
+
+// ============================================
+// FORM ACTIONS
+// ============================================
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+
+  @include respond-to(md) {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  &__submit,
+  &__reset {
+    @include respond-to(md) {
+      width: auto;
+      min-width: 150px;
+    }
+  }
+}
+

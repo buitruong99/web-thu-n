@@ -1,0 +1,46 @@
+// ============================================
+// FORM EXAMPLE - Import các file cần thiết
+// ============================================
+
+// Import variables và mixins
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+// Import các component
+@import '../scss/_layout';
+@import '../scss/_form';
+
+// ============================================
+// FORM SECTION
+// ============================================
+.form-section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: $spacing-xl 0;
+
+  &__title {
+    @include font-responsive(1.75rem, 2rem, 2.25rem);
+    text-align: center;
+    margin-bottom: $spacing-sm;
+    font-weight: 700;
+  }
+
+  &__subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: $spacing-xl;
+    @include font-responsive(0.875rem, 1rem);
+  }
+}
+
+// Custom checkbox link
+.checkbox-group__link {
+  color: var(--primary-color);
+  text-decoration: none;
+  @include transition(color, 0.3s);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+

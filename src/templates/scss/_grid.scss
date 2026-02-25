@@ -1,0 +1,121 @@
+// ============================================
+// GRID LAYOUT - Responsive
+// ============================================
+
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+// ============================================
+// GRID LAYOUT (Sidebar + Content)
+// ============================================
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr; // Mobile: 1 cột
+  min-height: 100vh;
+
+  // Tablet trở lên: Sidebar + Content
+  @include respond-to(md) {
+    grid-template-columns: 250px 1fr;
+    gap: $spacing-lg;
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: 300px 1fr;
+  }
+
+  &__sidebar {
+    background: var(--bg-secondary);
+    padding: $spacing-md;
+    border-right: 1px solid var(--border-color);
+
+    // Mobile: ẩn hoặc collapse
+    @include respond-to-max(md) {
+      display: none; // Hoặc có thể làm thành mobile menu
+    }
+  }
+
+  &__content {
+    padding: $spacing-md;
+
+    @include respond-to(md) {
+      padding: $spacing-lg;
+    }
+
+    @include respond-to(lg) {
+      padding: $spacing-xl;
+    }
+  }
+}
+
+// ============================================
+// SIDEBAR NAVIGATION
+// ============================================
+.sidebar-nav {
+  &__title {
+    @include font-responsive(1rem, 1.125rem);
+    font-weight: 600;
+    margin-bottom: $spacing-md;
+    color: var(--text-color);
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__item {
+    margin-bottom: $spacing-xs;
+  }
+
+  &__link {
+    display: block;
+    padding: $spacing-sm $spacing-md;
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: 4px;
+    @include transition(background, 0.3s);
+
+    &:hover {
+      background: var(--bg-color);
+    }
+
+    &--active {
+      background: var(--primary-color);
+      color: white;
+      font-weight: 500;
+    }
+  }
+}
+
+// ============================================
+// CONTENT HEADER
+// ============================================
+.content-header {
+  margin-bottom: $spacing-xl;
+
+  &__title {
+    @include font-responsive(1.5rem, 2rem, 2.25rem);
+    margin-bottom: $spacing-sm;
+    font-weight: 700;
+  }
+
+  &__subtitle {
+    color: var(--text-secondary);
+    @include font-responsive(0.875rem, 1rem);
+    margin: 0;
+  }
+}
+
+// ============================================
+// GRID CARDS
+// ============================================
+.grid-cards {
+  @include grid-responsive(1, 2, 3);
+  width: 100%;
+
+  &__item {
+    width: 100%;
+  }
+}
+

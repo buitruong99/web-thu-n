@@ -1,0 +1,115 @@
+// ============================================
+// HOME PAGE - Responsive
+// ============================================
+.home-page {
+  @include flex-center;
+  gap: $spacing-md;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  @include padding-responsive($spacing-md, $spacing-lg, $spacing-xl);
+
+  &__content {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); // Safari support
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    text-align: center;
+    color: white;
+    @include padding-responsive($spacing-lg, $spacing-xl, 3rem);
+  }
+
+  &__card-grid-v1 {
+    @include grid-responsive(1, 2, 3);
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    padding: $spacing-md;
+
+    &__item {
+      @include card-base;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+
+      &__header {
+        @include flex-center;
+      }
+
+      &__content {
+        @include font-responsive(1.25rem, 1.5rem, 1.75rem);
+        @include flex-center;
+        margin: 0;
+        font-weight: 600;
+        color: var(--text-color);
+      }
+    }
+  }
+
+  &__block-v1 {
+
+    &__item {
+      @include flex-center;
+      width: 100%;
+      gap: $spacing-md;
+      background: white;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      padding: $spacing-md;
+
+      &__content {
+        @include visually-hidden
+      }
+    }
+  }
+
+  h1 {
+    @include font-responsive(1.75rem, 2rem, 2.5rem); // Responsive font size
+    margin-bottom: $spacing-md;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  p {
+    @include font-responsive(1rem, 1.1rem);
+    opacity: 0.9;
+  }
+
+  #home-actions {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+
+    // Tablet trở lên: có thể ngang nếu cần
+    @include respond-to(md) {
+      gap: $spacing-lg;
+    }
+
+    button,
+    .btn {
+      width: 100%;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      @include transition(all, 0.2s);
+
+      @include respond-to(md) {
+        width: auto;
+        min-width: 200px;
+      }
+
+      &:hover {
+        @include hover-lift;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+}

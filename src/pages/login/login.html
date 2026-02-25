@@ -1,0 +1,21 @@
+<div class="login-page">
+  <div class="login-container">
+    <h1>Đăng Nhập</h1>
+    <form id="login-form" class="login-form">
+      <!-- Tự do tạo HTML cho field -->
+      <div class="form-field">
+        <label for="username">Tên đăng nhập <span class="required">*</span></label>
+        <input type="text" id="username" name="username" class="form-input" placeholder="Nhập tên đăng nhập" value="" />
+        <div class="form-error" id="username-error"></div>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Mật khẩu <span class="required">*</span></label>
+        <input type="password" id="password" name="password" class="form-input" placeholder="Nhập mật khẩu" value="" />
+        <div class="form-error" id="password-error"></div>
+      </div>
+
+      <button type="submit" class="btn btn--primary">Đăng Nhập</button>
+    </form>
+  </div>
+</div>

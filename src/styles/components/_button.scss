@@ -1,0 +1,46 @@
+// ============================================
+// BUTTON COMPONENT - Responsive
+// ============================================
+.btn {
+    @include button-base;
+    width: 100%; // Mobile: full width
+
+    // Tablet trở lên: auto width
+    @include respond-to(md) {
+        width: auto;
+    }
+
+    &--primary {
+        background-color: var(--primary-color);
+        color: white;
+
+        &:hover:not(:disabled) {
+            opacity: 0.9;
+            @include hover-lift;
+        }
+    }
+
+    &--secondary {
+        background-color: var(--secondary-color);
+        color: white;
+
+        &:hover:not(:disabled) {
+            opacity: 0.9;
+            @include hover-lift;
+        }
+    }
+
+    &--large {
+        padding: $spacing-md $spacing-lg;
+        font-size: var(--font-size-lg);
+
+        @include respond-to(md) {
+            padding: $spacing-lg $spacing-xl;
+        }
+    }
+
+    &--small {
+        padding: $spacing-xs $spacing-sm;
+        font-size: var(--font-size-sm);
+    }
+}

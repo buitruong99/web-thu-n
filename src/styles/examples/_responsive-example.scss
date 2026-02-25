@@ -1,0 +1,220 @@
+// ============================================
+// VÍ DỤ SỬ DỤNG RESPONSIVE - Tham khảo
+// ============================================
+// File này chỉ để tham khảo, không import vào main.scss
+
+// ============================================
+// VÍ DỤ 1: Card Component Responsive
+// ============================================
+.example-card {
+  @include card-base;
+  width: 100%; // Mobile: full width
+
+  // Tablet: 2 cột
+  @include respond-to(md) {
+    width: calc(50% - #{$spacing-md});
+  }
+
+  // Desktop: 3 cột
+  @include respond-to(lg) {
+    width: calc(33.333% - #{$spacing-lg});
+  }
+
+  &__title {
+    @include font-responsive(1.25rem, 1.5rem, 1.75rem);
+    margin-bottom: $spacing-md;
+  }
+
+  &__content {
+    @include font-responsive(0.875rem, 1rem);
+    line-height: 1.6;
+  }
+}
+
+// ============================================
+// VÍ DỤ 2: Navigation Menu Responsive
+// ============================================
+.example-nav {
+  display: flex;
+  flex-direction: column; // Mobile: dọc
+  gap: $spacing-sm;
+
+  // Tablet trở lên: ngang
+  @include respond-to(md) {
+    flex-direction: row;
+    gap: $spacing-md;
+  }
+
+  &__link {
+    padding: $spacing-sm $spacing-md;
+    text-decoration: none;
+    border-radius: 4px;
+    @include transition(background, 0.3s);
+
+    &:hover {
+      background: var(--bg-secondary);
+    }
+
+    &--active {
+      background: var(--primary-color);
+      color: white;
+    }
+  }
+}
+
+// ============================================
+// VÍ DỤ 3: Grid Layout Responsive
+// ============================================
+.example-grid {
+  @include grid-responsive(1, 2, 3); // 1 cột mobile, 2 tablet, 3 desktop
+
+  &__item {
+    @include card-base;
+  }
+}
+
+// Hoặc tự định nghĩa:
+.example-custom-grid {
+  display: grid;
+  grid-template-columns: 1fr; // Mobile: 1 cột
+  gap: $spacing-md;
+
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr); // Tablet: 2 cột
+    gap: $spacing-lg;
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr); // Desktop: 3 cột
+  }
+
+  @include respond-to(xl) {
+    grid-template-columns: repeat(4, 1fr); // Desktop lớn: 4 cột
+  }
+}
+
+// ============================================
+// VÍ DỤ 4: Container với Padding Responsive
+// ============================================
+.example-container {
+  @include container(1200px);
+  // Tự động có padding responsive và max-width
+}
+
+// Hoặc tự định nghĩa:
+.example-custom-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  @include padding-responsive($spacing-md, $spacing-lg, $spacing-xl);
+}
+
+// ============================================
+// VÍ DỤ 5: Typography Responsive
+// ============================================
+.example-heading {
+  // Cách 1: Dùng mixin
+  @include font-responsive(1.5rem, 2rem, 2.5rem);
+
+  // Cách 2: Tự viết
+  font-size: 1.5rem; // Mobile
+
+  @include respond-to(md) {
+    font-size: 2rem; // Tablet
+  }
+
+  @include respond-to(lg) {
+    font-size: 2.5rem; // Desktop
+  }
+}
+
+// ============================================
+// VÍ DỤ 6: Flexbox Layout Responsive
+// ============================================
+.example-flex {
+  display: flex;
+  flex-direction: column; // Mobile: dọc
+  gap: $spacing-md;
+
+  @include respond-to(md) {
+    flex-direction: row; // Tablet: ngang
+    @include flex-between; // justify-content: space-between
+  }
+}
+
+// ============================================
+// VÍ DỤ 7: Hide/Show Elements Responsive
+// ============================================
+.example-mobile-only {
+  display: block;
+
+  @include respond-to(md) {
+    display: none; // Ẩn trên tablet trở lên
+  }
+}
+
+.example-desktop-only {
+  display: none;
+
+  @include respond-to(lg) {
+    display: block; // Chỉ hiện trên desktop
+  }
+}
+
+// ============================================
+// VÍ DỤ 8: Button Responsive
+// ============================================
+.example-button {
+  @include button-base;
+  width: 100%; // Mobile: full width
+
+  @include respond-to(md) {
+    width: auto; // Tablet: auto width
+    min-width: 150px;
+  }
+}
+
+// ============================================
+// VÍ DỤ 9: Image Responsive
+// ============================================
+.example-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+
+  // Responsive height
+  @include respond-to(md) {
+    min-height: 300px;
+  }
+
+  @include respond-to(lg) {
+    min-height: 400px;
+  }
+}
+
+// ============================================
+// VÍ DỤ 10: Complex Layout
+// ============================================
+.example-layout {
+  display: grid;
+  grid-template-columns: 1fr; // Mobile: 1 cột
+  gap: $spacing-md;
+
+  @include respond-to(md) {
+    grid-template-columns: 250px 1fr; // Sidebar + Content
+    gap: $spacing-lg;
+  }
+
+  &__sidebar {
+    // Mobile: ẩn hoặc full width
+    @include respond-to(md) {
+      // Tablet: hiện sidebar
+    }
+  }
+
+  &__content {
+    width: 100%;
+  }
+}
+

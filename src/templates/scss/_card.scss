@@ -1,0 +1,96 @@
+// ============================================
+// CARD COMPONENT - Responsive
+// ============================================
+
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+// ============================================
+// CARD BASE
+// ============================================
+.card {
+  @include card-base;
+  width: 100%;
+
+  &__header {
+    margin-bottom: $spacing-md;
+  }
+
+  &__title {
+    @include font-responsive(1.25rem, 1.5rem, 1.75rem);
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  &__body {
+    margin-bottom: $spacing-md;
+  }
+
+  &__text {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    @include font-responsive(0.875rem, 1rem);
+    margin: 0;
+  }
+
+  &__footer {
+    margin-top: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: $spacing-sm;
+  }
+
+  &__button {
+    flex: 1;
+
+    @include respond-to(md) {
+      flex: 0;
+      min-width: 120px;
+    }
+  }
+
+  // ============================================
+  // CARD MODIFIERS
+  // ============================================
+  &--with-image {
+    .card__image {
+      margin: -$spacing-md -$spacing-md $spacing-md;
+      border-radius: 8px 8px 0 0;
+      overflow: hidden;
+
+      @include respond-to(lg) {
+        margin: -$spacing-lg -$spacing-lg $spacing-lg;
+      }
+    }
+
+    .card__img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+  }
+
+  &--large {
+    padding: $spacing-lg;
+
+    @include respond-to(lg) {
+      padding: $spacing-xl;
+    }
+  }
+}
+
+// ============================================
+// CARD GRID
+// ============================================
+.card-grid {
+  @include grid-responsive(1, 2, 3);
+  width: 100%;
+
+  &__item {
+    width: 100%;
+  }
+}
+

@@ -1,0 +1,72 @@
+<!-- ============================================
+     VÍ DỤ CARD COMPONENT - Hoàn chỉnh
+     ============================================
+     File này minh họa cách sử dụng Card component
+     với HTML và SCSS kết hợp
+-->
+
+<div class="page-container">
+  <main class="main-content">
+    <div class="container">
+      <section class="content-section">
+        <h2 class="content-section__title">Card Examples</h2>
+        
+        <!-- Card Grid -->
+        <div class="card-grid">
+          <div class="card-grid__item">
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Basic Card</h3>
+              </div>
+              <div class="card__body">
+                <p class="card__text">
+                  This is a basic card component with header, body, and footer.
+                  It's fully responsive and follows BEM naming convention.
+                </p>
+              </div>
+              <div class="card__footer">
+                <button class="btn btn--primary card__button">Learn More</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-grid__item">
+            <div class="card card--with-image">
+              <div class="card__image">
+                <img 
+                  src="https://via.placeholder.com/400x200" 
+                  alt="Card image" 
+                  class="card__img"
+                >
+              </div>
+              <div class="card__header">
+                <h3 class="card__title">Card with Image</h3>
+              </div>
+              <div class="card__body">
+                <p class="card__text">
+                  This card includes an image at the top. The image is responsive
+                  and maintains aspect ratio.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-grid__item">
+            <div class="card card--large">
+              <div class="card__header">
+                <h3 class="card__title">Large Card</h3>
+              </div>
+              <div class="card__body">
+                <p class="card__text">
+                  This is a larger variant of the card with more padding.
+                  Useful for featured content or important information.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+

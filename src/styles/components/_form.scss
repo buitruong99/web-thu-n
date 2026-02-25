@@ -1,0 +1,87 @@
+// ============================================
+// FORM COMPONENT - Responsive
+// ============================================
+.form {
+  @include container(600px);
+  padding: $spacing-lg $spacing-md;
+
+  @include respond-to(md) {
+    padding: $spacing-xl $spacing-lg;
+  }
+}
+
+.form-field {
+  margin-bottom: $spacing-lg;
+
+  label {
+    display: block;
+    margin-bottom: $spacing-sm;
+    font-weight: 500;
+    color: var(--text-color);
+    @include font-responsive(0.875rem, 1rem); // 14px -> 16px
+  }
+
+  .required {
+    color: var(--danger-color);
+  }
+}
+
+.form-input {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  @include transition(border-color, 0.3s);
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+  }
+
+  &[type="radio"] {
+    width: auto;
+  }
+
+  // Tablet trở lên: padding lớn hơn
+  @include respond-to(md) {
+    padding: 0.75rem $spacing-md;
+  }
+}
+
+.form-input:invalid {
+  border-color: var(--danger-color);
+}
+
+.form-error {
+  color: var(--danger-color);
+  font-size: var(--font-size-sm);
+  margin-top: $spacing-xs;
+  display: none;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+
+  // Tablet trở lên: ngang
+  @include respond-to(md) {
+    flex-direction: row;
+    gap: $spacing-md;
+  }
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 100px;
+
+  @include respond-to(md) {
+    min-height: 120px;
+  }
+}
+
+select.form-input {
+  cursor: pointer;
+}

@@ -1,0 +1,280 @@
+// ============================================
+// MIXINS - Responsive & Utilities
+// ============================================
+
+@import './variables';
+
+// ============================================
+// RESPONSIVE MIXINS
+// ============================================
+
+// Media Query Mixin - Mobile First
+@mixin respond-to($breakpoint) {
+  @if $breakpoint ==sm {
+    @media (min-width: $breakpoint-sm) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==md {
+    @media (min-width: $breakpoint-md) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==lg {
+    @media (min-width: $breakpoint-lg) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==xl {
+    @media (min-width: $breakpoint-xl) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==xxl {
+    @media (min-width: $breakpoint-xxl) {
+      @content;
+    }
+  }
+
+  @else {
+    @warn "Breakpoint `#{$breakpoint}` không tồn tại. Sử dụng: sm, md, lg, xl, xxl";
+  }
+}
+
+// Max-width Media Query (khi cần desktop-first)
+@mixin respond-to-max($breakpoint) {
+  @if $breakpoint ==sm {
+    @media (max-width: $breakpoint-sm - 1px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==md {
+    @media (max-width: $breakpoint-md - 1px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==lg {
+    @media (max-width: $breakpoint-lg - 1px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==xl {
+    @media (max-width: $breakpoint-xl - 1px) {
+      @content;
+    }
+  }
+}
+
+// ============================================
+// LAYOUT MIXINS
+// ============================================
+
+// Container Mixin - Responsive container
+@mixin container($max-width: 1200px) {
+  width: 100%;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+
+  @include respond-to(lg) {
+    padding: 0 $spacing-xl;
+  }
+}
+
+// Flexbox Center
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Flexbox Space Between
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+// Grid Responsive
+@mixin grid-responsive($mobile: 1, $tablet: 2, $desktop: 3) {
+  display: grid;
+  grid-template-columns: repeat($mobile, 1fr);
+  gap: $spacing-md;
+
+  @include respond-to(md) {
+    grid-template-columns: repeat($tablet, 1fr);
+    gap: $spacing-lg;
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat($desktop, 1fr);
+  }
+}
+
+// ============================================
+// TYPOGRAPHY MIXINS
+// ============================================
+
+// Responsive Font Size
+@mixin font-responsive($mobile, $tablet: null, $desktop: null) {
+  font-size: $mobile;
+
+  @if $tablet {
+    @include respond-to(md) {
+      font-size: $tablet;
+    }
+  }
+
+  @if $desktop {
+    @include respond-to(lg) {
+      font-size: $desktop;
+    }
+  }
+}
+
+// ============================================
+// UTILITY MIXINS
+// ============================================
+
+// Truncate Text (ellipsis)
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Multi-line Truncate
+@mixin truncate-lines($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Visually Hidden (cho accessibility)
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Clearfix
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// ============================================
+// TRANSITION MIXINS
+// ============================================
+
+// Smooth Transition
+@mixin transition($property: all, $duration: 0.3s, $easing: ease) {
+  transition: $property $duration $easing;
+}
+
+// Hover Effect
+@mixin hover-lift {
+  @include transition(transform, 0.2s);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+// ============================================
+// SPACING MIXINS
+// ============================================
+
+// Responsive Padding
+@mixin padding-responsive($mobile, $tablet: null, $desktop: null) {
+  padding: $mobile;
+
+  @if $tablet {
+    @include respond-to(md) {
+      padding: $tablet;
+    }
+  }
+
+  @if $desktop {
+    @include respond-to(lg) {
+      padding: $desktop;
+    }
+  }
+}
+
+// Responsive Margin
+@mixin margin-responsive($mobile, $tablet: null, $desktop: null) {
+  margin: $mobile;
+
+  @if $tablet {
+    @include respond-to(md) {
+      margin: $tablet;
+    }
+  }
+
+  @if $desktop {
+    @include respond-to(lg) {
+      margin: $desktop;
+    }
+  }
+}
+
+// ============================================
+// BUTTON MIXINS
+// ============================================
+
+// Button Base
+@mixin button-base {
+  display: inline-block;
+  padding: $spacing-sm $spacing-md;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  @include transition(all, 0.3s);
+  border: none;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================
+// CARD MIXINS
+// ============================================
+
+// Card Base
+@mixin card-base {
+  background: var(--bg-color);
+  border-radius: 8px;
+  padding: $spacing-md;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  @include transition(box-shadow, 0.3s);
+
+  @include respond-to(lg) {
+    padding: $spacing-lg;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+}

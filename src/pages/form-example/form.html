@@ -1,0 +1,43 @@
+<div class="form-example-page">
+    <h1>Form Example</h1>
+    <form id="example-form" class="form">
+        <!-- Tự do tạo HTML cho các field -->
+        <div class="form-field">
+            <label for="username">Tên đăng nhập <span class="required">*</span></label>
+            <input type="text" id="username" name="username" class="form-input" placeholder="Nhập tên đăng nhập" />
+            <div class="form-error" id="username-error"></div>
+        </div>
+
+        <div class="form-field">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="example@email.com" />
+            <div class="form-error" id="email-error"></div>
+        </div>
+
+        <div class="form-field">
+            <label for="password">Mật khẩu <span class="required">*</span></label>
+            <input type="password" id="password" name="password" class="form-input" placeholder="Nhập mật khẩu" />
+            <div class="form-error" id="password-error"></div>
+        </div>
+
+        <div class="form-field">
+            <label for="country">Quốc gia <span class="required">*</span></label>
+            <select id="country" name="country" class="form-input">
+                <option value="">-- Chọn quốc gia --</option>
+                <option value="vn">Việt Nam</option>
+                <option value="us">United States</option>
+                <option value="uk">United Kingdom</option>
+            </select>
+            <div class="form-error" id="country-error"></div>
+        </div>
+
+        <div class="form-field">
+            <label for="bio">Mô tả</label>
+            <textarea id="bio" name="bio" class="form-input" rows="4"
+                placeholder="Nhập mô tả về bản thân (tùy chọn)"></textarea>
+            <div class="form-error" id="bio-error"></div>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Gửi Form</button>
+    </form>
+</div>
